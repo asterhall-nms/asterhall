@@ -30,6 +30,18 @@ Asterhall reads your last save to draw your avatar, and never writes to it. Your
 2. Open `Asterhall.exe`. If Windows shows a warning, choose "More info", then "Run anyway": the program is not signed.
 3. Already have one of our tools? Open it once, then click *Refresh*.
 
+## Check your download
+
+Versions published after 1.0.0 carry a **GitHub attestation**. It is a proof of origin: it shows that GitHub built the file from the code on this page, and that nobody has changed it since. It doesn't say the program is free of flaws or danger: to judge that, the code is here for anyone to read.
+
+This is optional. To check, install [GitHub CLI](https://cli.github.com), a free tool from GitHub, and sign in with `gh auth login`. Then open a terminal in your download folder and type:
+
+```
+gh attestation verify Asterhall.zip --repo clement669/asterhall
+```
+
+If the file is the original one, the command shows `Verification succeeded!`. The same command works with `Asterhall.exe`, the program inside the archive. All attestations are also [listed on GitHub](https://github.com/clement669/asterhall/attestations).
+
 ## Good to know
 
 - The avatar taken from your save works with the Steam version of the game. On Game Pass, pick a head from the selection.

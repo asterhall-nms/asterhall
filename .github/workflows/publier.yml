@@ -1,0 +1,50 @@
+name: Publier
+# Essaie chaque changement sous Windows. Sur main, publie une version quand son numéro change dans Asterhall.csproj.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: write
+concurrency:
+  group: essais-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: |
+          dotnet publish -c Release -r win-x64 -o pub
+          dotnet publish -c Release -r win-x64 -p:Version=9.9.9 -o suivante
+          for d in pub suivante; do cp LISEZMOI.md LICENSE $d/; ls -l $d; done
+      - shell: pwsh
+        run: |
+          foreach ($d in 'pub','suivante') { Push-Location $d; tar -a -c -f "../$d.zip" Asterhall.exe LISEZMOI.md LICENSE; Pop-Location }
+      - run: node essais/windows.mjs pub suivante.zip captures
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: captures, path: captures, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Asterhall
+          path: |
+            pub/Asterhall.exe
+            pub/LISEZMOI.md
+            pub/LICENSE
+          retention-days: 30
+      - if: github.ref == 'refs/heads/main'
+        run: |
+          v=$(sed -n 's/.*<Version>\(.*\)<\/Version>.*/\1/p' Asterhall.csproj)
+          if gh release view "v$v" >/dev/null 2>&1; then echo "Version $v déjà publiée"; exit 0; fi
+          mv pub.zip Asterhall.zip
+          awk -v h="## $v" '{sub(/\r$/,"")} $0==h{f=1;next} /^## /{f=0} f' NOUVEAUTES.md > notes.txt
+          gh release create "v$v" Asterhall.zip --title "Version $v" --notes-file notes.txt

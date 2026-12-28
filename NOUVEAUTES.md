@@ -1,0 +1,21 @@
+# Nouveautés
+
+## 1.0.0
+
+First version, in English, French, Spanish, Portuguese and German.
+
+- Install, open and update Starwright, Startuner and Stardex from a single window.
+- One button checks what is installed on your PC and looks for new versions.
+- Your profile: a nickname and a 3D avatar. By default, it wears your character's look from your last save.
+- Add our small mods to the game in one click, and remove them just as easily.
+- Make it yours: five colour sets, light or dark, textures and motion.
+
+En français :
+
+Première version, en français, anglais, espagnol, portugais et allemand.
+
+- Installe, ouvre et mets à jour Starwright, Startuner et Stardex depuis une seule fenêtre.
+- Un bouton relit ce qui est installé sur ton PC et cherche les nouvelles versions.
+- Ton profil : un pseudo et un avatar en 3D. Au départ, il a l'apparence de ton personnage dans ta dernière sauvegarde.
+- Pose nos petits mods dans le jeu en un clic, et retire-les aussi facilement.
+- À ton goût : cinq jeux de couleurs, clair ou sombre, textures et mouvements.

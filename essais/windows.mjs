@@ -2,7 +2,7 @@
 // node essais/windows.mjs <dossier de départ> <archive .zip de la version 9.9.9> <dossier des captures>
 import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import http from 'node:http';import crypto from 'node:crypto';import {spawn,spawnSync,execFileSync} from 'node:child_process';
 const [,,avant,archive,captures]=process.argv,T=fs.mkdtempSync(path.join(os.tmpdir(),'asterhall-')),A=path.join(T,'Dossier avec é et espaces'),exe=path.join(A,'Asterhall.exe'),zip=fs.readFileSync(archive),h=b=>crypto.createHash('sha256').update(b).digest('hex');
-fs.mkdirSync(A);fs.mkdirSync(captures,{recursive:true});for(const f of['Asterhall.exe','LISEZMOI.md','LICENSE'])fs.copyFileSync(path.join(avant,f),path.join(A,f));
+fs.mkdirSync(A);fs.mkdirSync(captures,{recursive:true});for(const f of['Asterhall.exe','LISEZMOI.md','LICENCES-TIERS.md','LICENSE'])fs.copyFileSync(path.join(avant,f),path.join(A,f));
 // Le faux GitHub publie Asterhall 9.9.9 et un faux Startuner 1.15.0
 const J=path.join(T,'jeu'),faux=path.join(T,'faux.exe');fs.mkdirSync(path.join(J,'GAMEDATA','MODS'),{recursive:true});
 const ps=c=>execFileSync('powershell',['-NoProfile','-Command',c],{encoding:'utf8'}).trim();ps(`Add-Type -OutputAssembly '${faux}' -OutputType WindowsApplication -ReferencedAssemblies System.Windows.Forms '[assembly: System.Reflection.AssemblyFileVersion("1.15.0.0")] public static class F { [System.STAThread] public static void Main() { System.Windows.Forms.Application.Run(new System.Windows.Forms.Form { Text = "Faux" }); } }'`);

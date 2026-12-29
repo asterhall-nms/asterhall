@@ -97,7 +97,7 @@ app.MapPost("/api/dossier", async (HttpRequest r) =>
     if (OperatingSystem.IsWindows()) Process.Start(new ProcessStartInfo("explorer.exe") { ArgumentList = { d } })?.Dispose(); return Json(new JsonObject());
 });
 app.MapPost("/api/jouer", () => { Jeu.Lancer(); return Json(new JsonObject()); });
-app.MapPost("/api/mod", async (HttpRequest r) => { var q = await Lu(r); if (T(q, "action") == "retirer") Mods.Retirer(T(q, "id")); else Mods.Installer(T(q, "id")); return Json(Etat()); });
+app.MapPost("/api/mod", async (HttpRequest r) => { var q = await Lu(r); if (T(q, "action") == "retirer") Mods.Retirer(T(q, "id")); else if (T(q, "action") == "remplacer") Mods.Remplacer(T(q, "id")); else Mods.Installer(T(q, "id")); return Json(Etat()); });
 
 // La page garde cette connexion ouverte : elle y reçoit les pages demandées, l'avancée des téléchargements et les avatars envoyés par Starwright. Asterhall s'arrête quand elle se ferme.
 app.MapGet("/api/presence", async (HttpContext x) =>

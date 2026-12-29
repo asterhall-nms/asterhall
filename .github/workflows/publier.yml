@@ -27,10 +27,10 @@ jobs:
       - run: |
           dotnet publish -c Release -r win-x64 -o pub
           dotnet publish -c Release -r win-x64 -p:Version=9.9.9 -o suivante
-          for d in pub suivante; do cp LISEZMOI.md LICENSE $d/; ls -l $d; done
+          for d in pub suivante; do cp LISEZMOI.md LICENCES-TIERS.md LICENSE $d/; ls -l $d; done
       - shell: pwsh
         run: |
-          foreach ($d in 'pub','suivante') { Push-Location $d; tar -a -c -f "../$d.zip" Asterhall.exe LISEZMOI.md LICENSE; Pop-Location }
+          foreach ($d in 'pub','suivante') { Push-Location $d; tar -a -c -f "../$d.zip" Asterhall.exe LISEZMOI.md LICENCES-TIERS.md LICENSE; Pop-Location }
       - run: node essais/windows.mjs pub suivante.zip captures
       - if: always()
         uses: actions/upload-artifact@v4
@@ -41,6 +41,7 @@ jobs:
           path: |
             pub/Asterhall.exe
             pub/LISEZMOI.md
+            pub/LICENCES-TIERS.md
             pub/LICENSE
           retention-days: 30
       - if: github.ref == 'refs/heads/main'

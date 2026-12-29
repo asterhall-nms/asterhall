@@ -1,4 +1,8 @@
 {
+ "Une nouvelle version est prête. Tes réglages reviendront à ceux du mod, et une copie de l’ancienne version est gardée.": "Hay una versión nueva lista. Tus ajustes volverán a los del mod y se guarda una copia de la versión anterior.",
+ "{0} est à jour. Si tu avais changé ses réglages, Startuner te proposera de les remettre.": "{0} está al día. Si habías cambiado sus ajustes, Startuner te propondrá recuperarlos.",
+ "Ce mod n’a pas été installé par Asterhall. Mets-le à jour comme tu l’as installé.": "Asterhall no instaló este mod. Actualízalo como lo instalaste.",
+ "Windows n’a pas laissé remplacer le mod. L’ancienne version est toujours là. ({0})": "Windows no ha dejado reemplazar el mod. La versión anterior sigue ahí. ({0})",
  "Asterhall ne répond pas. Ferme cette fenêtre, puis relance-le.": "Asterhall no responde. Cierra esta ventana y vuelve a abrirlo.",
  "Lancer No Man’s Sky": "Iniciar No Man’s Sky",
  "Bienvenue, {0}": "Te damos la bienvenida, {0}",
@@ -85,7 +89,7 @@
  "La {0} est prête.": "La versión {0} está lista.",
  "C’est la dernière.": "Es la última.",
  "Installer et redémarrer": "Instalar y reiniciar",
- "Projet non officiel et gratuit, sous licence AGPL. No Man’s Sky, ses images et ses modèles appartiennent à Hello Games, qui n’est pas lié à ce projet. Icônes : Tabler. Affichage 3D : three.js.": "Proyecto no oficial y gratuito, con licencia AGPL. No Man’s Sky, sus imágenes y sus modelos pertenecen a Hello Games, que no está vinculado a este proyecto. Iconos: Tabler. Vista 3D: three.js.",
+ "Projet non officiel et gratuit, sous licence PolyForm Noncommercial. No Man’s Sky, ses images et ses modèles appartiennent à Hello Games, qui n’est pas lié à ce projet. Icônes : Tabler. Affichage 3D : three.js.": "Proyecto no oficial y gratuito, con licencia PolyForm Noncommercial. No Man’s Sky, sus imágenes y sus modelos pertenecen a Hello Games, que no está vinculado a este proyecto. Iconos: Tabler. Vista 3D: three.js.",
  "{0} mises à jour": "{0} actualizaciones",
  "1 mise à jour": "1 actualización",
  "Mises à jour": "Actualizaciones",

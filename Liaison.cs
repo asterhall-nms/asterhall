@@ -17,9 +17,9 @@ static class Liaison
     // « Fichiers » : les seuls que l'archive publiée a le droit de poser. Tout le reste est ignoré.
     public static readonly Outil[] Outils =
     [
-        new("save-editor", "Starwright", "clement669/nms-save-editor", @"^((?:Starwright|EditeurSauvegardeNMS)\.exe|LISEZMOI\.md|LICENSE|donnees/[a-z-]+\.zip)$"),
+        new("save-editor", "Starwright", "clement669/nms-save-editor", @"^((?:Starwright|EditeurSauvegardeNMS)\.exe|LISEZMOI\.md|LICENCES-TIERS\.md|LICENSE|donnees/[a-z-]+\.zip)$"),
         new("mod-settings", "Startuner", "clement669/nms-mod-config-menu", @"^Startuner\.exe$"),
-        new("companion", "Stardex", "clement669/stardex", @"^(Stardex\.exe|LISEZMOI\.md|LICENSE)$"),
+        new("companion", "Stardex", "clement669/stardex", @"^(Stardex\.exe|LISEZMOI\.md|LICENCES-TIERS\.md|LICENSE)$"),
     ];
     static readonly Dictionary<string, DateTime> lances = [];
     public static Outil Outil(string role) => Outils.FirstOrDefault(o => o.Role == role) ?? throw new Refus("Outil inconnu.");

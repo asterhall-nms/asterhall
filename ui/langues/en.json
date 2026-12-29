@@ -1,4 +1,8 @@
 {
+ "Une nouvelle version est prête. Tes réglages reviendront à ceux du mod, et une copie de l’ancienne version est gardée.": "A new version is ready. Your settings will go back to the mod’s own, and a copy of the old version is kept.",
+ "{0} est à jour. Si tu avais changé ses réglages, Startuner te proposera de les remettre.": "{0} is up to date. If you had changed its settings, Startuner will offer to put them back.",
+ "Ce mod n’a pas été installé par Asterhall. Mets-le à jour comme tu l’as installé.": "This mod was not installed by Asterhall. Update it the way you installed it.",
+ "Windows n’a pas laissé remplacer le mod. L’ancienne version est toujours là. ({0})": "Windows did not allow the mod to be replaced. The old version is still there. ({0})",
  "Asterhall ne répond pas. Ferme cette fenêtre, puis relance-le.": "Asterhall is not responding. Close this window, then start it again.",
  "Lancer No Man’s Sky": "Launch No Man’s Sky",
  "Bienvenue, {0}": "Welcome, {0}",
@@ -85,7 +89,7 @@
  "La {0} est prête.": "Version {0} is ready.",
  "C’est la dernière.": "It is the latest one.",
  "Installer et redémarrer": "Install and restart",
- "Projet non officiel et gratuit, sous licence AGPL. No Man’s Sky, ses images et ses modèles appartiennent à Hello Games, qui n’est pas lié à ce projet. Icônes : Tabler. Affichage 3D : three.js.": "Unofficial and free project, under the AGPL licence. No Man’s Sky, its images and its models belong to Hello Games, which is not affiliated with this project. Icons: Tabler. 3D display: three.js.",
+ "Projet non officiel et gratuit, sous licence PolyForm Noncommercial. No Man’s Sky, ses images et ses modèles appartiennent à Hello Games, qui n’est pas lié à ce projet. Icônes : Tabler. Affichage 3D : three.js.": "Unofficial and free project, under the PolyForm Noncommercial licence. No Man’s Sky, its images and its models belong to Hello Games, which is not affiliated with this project. Icons: Tabler. 3D display: three.js.",
  "{0} mises à jour": "{0} updates",
  "1 mise à jour": "1 update",
  "Mises à jour": "Updates",

@@ -3,10 +3,16 @@
 ## 1.0.1
 
 - No Man's Bill joins the "Our mods" page: install it in one click, like the others. If Startuner already added it, Asterhall leaves it alone.
+- When Asterhall brings a new version of a mod it installed, one button replaces the old one. A copy of the old version is kept.
+- New license: PolyForm Noncommercial. Asterhall stays free to use, change and share, but not to sell.
+- This version carries a GitHub attestation, which proves where the file comes from.
 
 En français :
 
 - No Man's Bill rejoint la page « Nos mods » : il s'installe en un clic, comme les autres. Si Startuner l'a déjà posé, Asterhall n'y touche pas.
+- Quand Asterhall apporte une nouvelle version d'un mod qu'il a installé, un bouton remplace l'ancienne. Une copie de l'ancienne est gardée.
+- Nouvelle licence : PolyForm Noncommercial. Asterhall reste gratuit, modifiable et partageable, mais ne peut pas être vendu.
+- Cette version porte une attestation GitHub, qui prouve d'où vient le fichier.
 
 ## 1.0.0
 

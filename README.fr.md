@@ -52,4 +52,8 @@ Tu crées un outil pour No Man's Sky ? Il peut afficher le même pseudo et le m�
 
 ## Licence
 
-Asterhall est un logiciel libre, sous licence [AGPL v3](LICENSE). Le mod No Man's Bill qu'il contient vient de Startuner et garde [la licence de Startuner](https://github.com/clement669/nms-mod-config-menu/blob/main/LICENSE.md). No Man's Sky, ses images et ses modèles 3D appartiennent à Hello Games, qui n'est pas lié à ce projet.
+Tu peux utiliser, étudier, modifier et partager Asterhall pour tout usage non commercial, sous la licence [PolyForm Noncommercial 1.0.0](LICENSE). Vendre Asterhall, ou un programme qui en est tiré, n'est pas permis. La version 1.0.0 garde sa licence, l'AGPL 3.
+
+Cette licence ne couvre pas ce qui appartient à d'autres : le contenu de No Man's Sky et les éléments cités dans [LICENCES-TIERS.md](LICENCES-TIERS.md).
+
+Projet non officiel. No Man's Sky, ses images et ses modèles 3D appartiennent à Hello Games, qui n'est pas lié à ce projet.

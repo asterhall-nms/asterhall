@@ -12,7 +12,7 @@ static class MiseAJour
     {
         var m = await Publication.Chercher(Depot, false);
         if (m == null || !Publication.PlusRecente(m.Version, Version)) throw new Refus("Tu as déjà la dernière version.");
-        await Publication.Installer(m, @"^(Asterhall\.exe|LISEZMOI\.md|LICENSE)$", Environment.ProcessPath!, avance, ToutCharger);
+        await Publication.Installer(m, @"^(Asterhall\.exe|LISEZMOI\.md|LICENCES-TIERS\.md|LICENSE)$", Environment.ProcessPath!, avance, ToutCharger);
     }
 
     /// <summary>L'application lit ses bibliothèques dans son propre fichier, au besoin : il faut les avoir toutes avant de le remplacer.</summary>

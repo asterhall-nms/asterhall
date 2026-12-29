@@ -1,4 +1,8 @@
 {
+ "Une nouvelle version est prête. Tes réglages reviendront à ceux du mod, et une copie de l’ancienne version est gardée.": "Eine neue Version ist bereit. Deine Einstellungen gehen auf die der Mod zurück, eine Kopie der alten Version bleibt erhalten.",
+ "{0} est à jour. Si tu avais changé ses réglages, Startuner te proposera de les remettre.": "{0} ist aktuell. Falls du Einstellungen geändert hattest, bietet Startuner an, sie wiederherzustellen.",
+ "Ce mod n’a pas été installé par Asterhall. Mets-le à jour comme tu l’as installé.": "Diese Mod wurde nicht von Asterhall installiert. Aktualisiere sie so, wie du sie installiert hast.",
+ "Windows n’a pas laissé remplacer le mod. L’ancienne version est toujours là. ({0})": "Windows hat das Ersetzen der Mod nicht zugelassen. Die alte Version ist noch da. ({0})",
  "Asterhall ne répond pas. Ferme cette fenêtre, puis relance-le.": "Asterhall antwortet nicht. Schliesse dieses Fenster und starte es neu.",
  "Lancer No Man’s Sky": "No Man’s Sky starten",
  "Bienvenue, {0}": "Willkommen, {0}",
@@ -85,7 +89,7 @@
  "La {0} est prête.": "Version {0} ist bereit.",
  "C’est la dernière.": "Das ist die neueste.",
  "Installer et redémarrer": "Installieren und neu starten",
- "Projet non officiel et gratuit, sous licence AGPL. No Man’s Sky, ses images et ses modèles appartiennent à Hello Games, qui n’est pas lié à ce projet. Icônes : Tabler. Affichage 3D : three.js.": "Inoffizielles, kostenloses Projekt unter der AGPL-Lizenz. No Man’s Sky, seine Bilder und Modelle gehören Hello Games, das mit diesem Projekt nichts zu tun hat. Symbole: Tabler. 3D-Darstellung: three.js.",
+ "Projet non officiel et gratuit, sous licence PolyForm Noncommercial. No Man’s Sky, ses images et ses modèles appartiennent à Hello Games, qui n’est pas lié à ce projet. Icônes : Tabler. Affichage 3D : three.js.": "Inoffizielles, kostenloses Projekt unter der PolyForm Noncommercial-Lizenz. No Man’s Sky, seine Bilder und Modelle gehören Hello Games, das mit diesem Projekt nichts zu tun hat. Symbole: Tabler. 3D-Darstellung: three.js.",
  "{0} mises à jour": "{0} Updates",
  "1 mise à jour": "1 Update",
  "Mises à jour": "Updates",

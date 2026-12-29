@@ -1,5 +1,17 @@
 # Nouveautés
 
+## 1.0.2
+
+- Updates keep working when our tools move to their new GitHub address.
+- With the menu folded, the panel next to an icon now opens every time you hover it.
+- No Man's Bill brings its own page for Stardex. If Asterhall installed it, one button updates it.
+
+En français :
+
+- Les mises à jour continueront de fonctionner quand nos outils changeront d'adresse sur GitHub.
+- Menu réduit, le volet d'une icône s'ouvre maintenant à chaque survol.
+- No Man's Bill apporte sa propre fiche pour Stardex. Si Asterhall l'a installé, un bouton le met à jour.
+
 ## 1.0.1
 
 - The menu moves to the left, and folds down to its icons with one click or Ctrl B. Hover an icon to see what its section holds.

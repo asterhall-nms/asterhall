@@ -36,20 +36,25 @@ static partial class Publication
             if (r.StatusCode != System.Net.HttpStatusCode.NotFound)
             {
                 if (!r.IsSuccessStatusCode) throw new Refus("GitHub ne répond pas correctement pour l'instant (" + (int)r.StatusCode + "). Réessaie plus tard.");
-                using var j = JsonDocument.Parse(await r.Content.ReadAsStringAsync(fin.Token)); v = Choisir(j.RootElement, (Essai ?? "https://github.com") + "/" + depot + "/releases/download/");
+                using var j = JsonDocument.Parse(await r.Content.ReadAsStringAsync(fin.Token)); v = Choisir(j.RootElement, depot.Split('/')[1]);
             }
         }
         catch (Exception e) when (e is HttpRequestException or OperationCanceledException or JsonException or KeyNotFoundException or InvalidOperationException) { throw new Refus("Impossible de joindre GitHub. Vérifie ta connexion, puis réessaie."); }
         lock (vues) vues[depot] = (DateTime.UtcNow, v); return v;
     }
-    static Derniere? Choisir(JsonElement o, string racine)
+    // Les dépôts vont quitter le premier compte pour le second. GitHub redirige nos questions, mais annonce alors les fichiers à la nouvelle adresse.
+    static readonly string[] Comptes = ["clement669", "asterhall-nms"];
+    [GeneratedRegex(@"^v?\d{1,5}\.\d{1,5}\.\d{1,5}/[A-Za-z0-9_.-]+\.(zip|exe)\z")] private static partial Regex Fichier();
+    /// <summary>Vrai pour un fichier publié dans ce dépôt, chez l'un de nos deux comptes. Toute autre adresse est refusée.</summary>
+    static bool Permise(string url, string depot) => Comptes.Select(c => $"{Essai ?? "https://github.com"}/{c}/{depot}/releases/download/").Any(d => url.StartsWith(d, StringComparison.Ordinal) && Fichier().IsMatch(url[d.Length..]));
+    static Derniere? Choisir(JsonElement o, string depot)
     {
         if (Lire(o.GetProperty("tag_name").GetString() ?? "") is not { } v) return null;
         string T(string k) => o.TryGetProperty(k, out var x) && x.ValueKind == JsonValueKind.String ? x.GetString()! : "";
         foreach (var a in o.GetProperty("assets").EnumerateArray())
         {
             string url = a.GetProperty("browser_download_url").GetString() ?? "", s = a.TryGetProperty("digest", out var d) && d.ValueKind == JsonValueKind.String ? d.GetString()! : "";
-            if (url.StartsWith(racine) && (url.EndsWith(".zip") || url.EndsWith(".exe"))) return new(v.ToString(3), T("body"), T("published_at"), url, s, a.GetProperty("size").GetInt64());
+            if (Permise(url, depot)) return new(v.ToString(3), T("body"), T("published_at"), url, s, a.GetProperty("size").GetInt64());
         }
         return null;
     }

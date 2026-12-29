@@ -6,7 +6,11 @@ fs.mkdirSync(A);fs.mkdirSync(captures,{recursive:true});for(const f of['Asterhal
 // Le faux GitHub publie Asterhall 9.9.9 et un faux Startuner 1.15.0
 const J=path.join(T,'jeu'),faux=path.join(T,'faux.exe');fs.mkdirSync(path.join(J,'GAMEDATA','MODS'),{recursive:true});
 const ps=c=>execFileSync('powershell',['-NoProfile','-Command',c],{encoding:'utf8'}).trim();ps(`Add-Type -OutputAssembly '${faux}' -OutputType WindowsApplication -ReferencedAssemblies System.Windows.Forms '[assembly: System.Reflection.AssemblyFileVersion("1.15.0.0")] public static class F { [System.STAThread] public static void Main() { System.Windows.Forms.Application.Run(new System.Windows.Forms.Form { Text = "Faux" }); } }'`);
-const sorties={'clement669/asterhall':['9.9.9',zip,'zip'],'clement669/nms-mod-config-menu':['1.15.0',fs.readFileSync(faux),'exe']},g=http.createServer((q,r)=>{const m=q.url.match(/^\/repos\/(.*)\/releases\/latest$/),n=m?m[1]:q.url.split('/').slice(1,3).join('/'),x=sorties[n];if(!x)return r.writeHead(404).end('{}');
+const sorties={'asterhall-nms/asterhall':['9.9.9',zip,'zip'],'clement669/nms-mod-config-menu':['1.15.0',fs.readFileSync(faux),'exe']},g=http.createServer((q,r)=>{
+ // Asterhall a changé de compte : l'ancienne adresse redirige, et le fichier est annoncé à la nouvelle
+ if(q.url==='/repos/clement669/asterhall/releases/latest')return r.writeHead(301,{Location:'/repositories/7/releases/latest'}).end();
+ if(q.url==='/repositories/7/releases/latest')q.url='/repos/asterhall-nms/asterhall/releases/latest';
+ const m=q.url.match(/^\/repos\/(.*)\/releases\/latest$/),n=m?m[1]:q.url.split('/').slice(1,3).join('/'),x=sorties[n];if(!x)return r.writeHead(404).end('{}');
  r.end(m?JSON.stringify({tag_name:'v'+x[0],body:'',assets:[{size:x[1].length,digest:'sha256:'+h(x[1]),browser_download_url:`http://127.0.0.1:${g.address().port}/${n}/releases/download/v${x[0]}/x.${x[2]}`}]}):x[1])});await new Promise(r=>g.listen(0,'127.0.0.1',r));
 const cle='essai'.repeat(6),port=45881,u='http://127.0.0.1:'+port,env={...process.env,ASTERHALL_ESSAI_MAJ:'http://127.0.0.1:'+g.address().port},L=path.join(process.env.LOCALAPPDATA,'NMS Tools'),D=path.join(process.env.LOCALAPPDATA,'Asterhall');
 let ko=0;const ok=(n,v,d='')=>{if(!v)ko++;console.log((v?'ok ':'KO ')+n+(v?'':' '+d))},pause=t=>new Promise(r=>setTimeout(r,t));

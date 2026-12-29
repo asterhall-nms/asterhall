@@ -5,10 +5,12 @@ No Man's Sky, its texts, icons and models belong to Hello Games, which is not af
 
 | Élément | Auteur | Licence |
 |---|---|---|
+| K4os.Compression.LZ4 1.3.10 | Copyright (c) 2017 Milosz Krajewski | MIT |
 | three.js r128 | Copyright 2010-2021 Three.js Authors | MIT |
 | Tabler Icons | Copyright (c) 2020-2026 Paweł Kuna | MIT |
 | .NET et ASP.NET Core 10 | Copyright (c) .NET Foundation and Contributors | MIT |
 | Red Hat Display, Red Hat Text | Copyright 2021 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont) | SIL Open Font License 1.1 |
+| 17 noms de champs de la sauvegarde, relevés dans la table de MBINCompiler (`Personnage.cs`) | https://github.com/monkeyman192/MBINCompiler | LGPL 3 |
 | Microsoft Edge WebView2 SDK 1.0.4443.33 | Copyright (C) Microsoft Corporation | Licence de Microsoft, plus bas |
 
 ## MIT

@@ -1,6 +1,5 @@
-using System.Buffers.Binary;
-using System.Text.Json;
 using System.Text.Json.Nodes;
+using Moteur;
 
 namespace Asterhall;
 
@@ -27,60 +26,39 @@ static class Personnage
             if (f == null) return null;
             if (garde.Fichier != f.FullName || garde.Date != f.LastWriteTimeUtc)
             {
-                var a = Apparence(Ouvrir(f.FullName));
+                var a = Apparence(Octets(f.FullName));
                 garde = (f.FullName, f.LastWriteTimeUtc, a == null ? null : new JsonObject { ["date"] = new DateTimeOffset(f.LastWriteTimeUtc).ToUnixTimeMilliseconds(), ["apparence"] = a });
             }
         }
         // Le jeu est peut-être en train d'enregistrer : on garde ce que l'on savait, et on relira au prochain passage.
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or InvalidDataException or InvalidOperationException or KeyNotFoundException or IndexOutOfRangeException or ArgumentException or FormatException) { }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or ErreurSauvegarde or FormatException) { }
         return garde.Rendu?.DeepClone() as JsonObject;
     }
 
-    // --- Le fichier : des blocs LZ4 à la suite, chacun avec sa taille ------------------
-    static byte[] Ouvrir(string f)
+    // --- La lecture : le moteur de Starwright 2, repris tel quel dans Moteur/ -----------
+    /// <summary>Les seuls champs qui nous servent, avec le code que le jeu leur donne (table des noms de MBINCompiler).</summary>
+    static readonly TableNoms Noms = new([("XTp", "ActiveContext"), ("vLc", "BaseContext"), ("2YS", "ExpeditionContext"), ("6f=", "PlayerStateData"), ("l:j", "CharacterCustomisationData"), ("wnR", "CustomData"),
+        ("SMP", "DescriptorGroups"), ("T>1", "TextureOptions"), ("@6c", "TextureOptionGroupName"), ("=Cv", "TextureOptionName"), ("Aak", "Colours"), ("RVl", "Palette"), ("Ty=", "ColourAlt"), ("xEg", "Colour"),
+        ("gsg", "BoneScales"), ("tIm", "BoneName"), ("unY", "Scale")]);
+
+    static byte[] Octets(string f)
     {
-        byte[] b; using (var s = new FileStream(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) { if (s.Length > 64 << 20) throw new InvalidDataException(); b = new byte[s.Length]; s.ReadExactly(b); }
-        var r = new MemoryStream(); int i = 0;
-        while (i + 16 <= b.Length && BinaryPrimitives.ReadUInt32LittleEndian(b.AsSpan(i)) == 0xFEEDA1E5)
-        {
-            int c = BinaryPrimitives.ReadInt32LittleEndian(b.AsSpan(i + 4)), d = BinaryPrimitives.ReadInt32LittleEndian(b.AsSpan(i + 8));
-            if (c < 0 || d is < 0 or > 1 << 24 || r.Length + d > 256 << 20) throw new InvalidDataException();
-            r.Write(Bloc(b.AsSpan(i + 16, c), d)); i += 16 + c;
-        }
-        return r.Length > 0 ? r.ToArray() : b; // une sauvegarde peut aussi ne pas être compressée
-    }
-    static byte[] Bloc(ReadOnlySpan<byte> s, int taille)
-    {
-        var o = new byte[taille]; int i = 0, k = 0;
-        int Suite(ReadOnlySpan<byte> s, int n) { if (n == 15) { byte c; do { c = s[i++]; n += c; } while (c == 255); } return n; }
-        while (i < s.Length)
-        {
-            int t = s[i++], n = Suite(s, t >> 4); s.Slice(i, n).CopyTo(o.AsSpan(k)); i += n; k += n; if (i >= s.Length) break;
-            int e = s[i] | s[i + 1] << 8; i += 2; if (e == 0 || e > k) throw new InvalidDataException();
-            for (n = Suite(s, t & 15) + 4; n > 0; n--, k++) o[k] = o[k - e];
-        }
-        return k == taille ? o : throw new InvalidDataException();
+        using var s = new FileStream(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete); // le jeu garde la main sur son fichier
+        if (s.Length > 64 << 20) throw new InvalidDataException(); var b = new byte[s.Length]; s.ReadExactly(b); return b;
     }
 
-    // --- Le contenu : du JSON dont les noms sont codés par le jeu ----------------------
-    const string Contexte = "XTp", Principal = "vLc", Expedition = "2YS", Joueur = "6f=", Personnages = "l:j", Donnees = "wnR", Pieces = "SMP", Motifs = "T>1", MotifDe = "@6c", MotifNom = "=Cv",
-        Couleurs = "Aak", Palette = "RVl", Variante = "Ty=", Couleur = "xEg", Formes = "gsg", Os = "tIm", Taille = "unY";
-
-    static JsonObject? Apparence(byte[] b)
+    /// <summary>g = pièces portées, t = motif de chaque pièce, c = couleurs, o = formes du corps, s = taille. Rien si aucun personnage n'est enregistré.</summary>
+    static JsonObject? Apparence(byte[] fichier)
     {
-        int fin = b.Length; while (fin > 0 && b[fin - 1] is 0 or 10 or 13) fin--;
-        for (int i = 0; i < fin; i++) if (b[i] > 126 || b[i] < 32) b[i] = (byte)'?'; // les textes du joueur ne nous servent pas, et ne sont pas toujours valides
-        using var j = JsonDocument.Parse(b.AsMemory(0, fin)); var r = j.RootElement;
-        var d = r.GetProperty(r.GetProperty(Contexte).GetString() == "Season" ? Expedition : Principal).GetProperty(Joueur).GetProperty(Personnages)[0].GetProperty(Donnees);
-        static string T(JsonElement e) => (e.GetString() ?? "").TrimStart('^');
-        static double N(JsonElement e) => Math.Round(e.GetDouble(), 3);
-        var g = new JsonArray(); foreach (var x in d.GetProperty(Pieces).EnumerateArray()) g.Add(T(x));
-        if (g.Count == 0) return null;
+        if (Contenu.Analyser(Conteneur.Decompresser(fichier), Noms).Joueur.Chercher("CharacterCustomisationData/0/CustomData") is not { } d) return null;
+        static string Texte(Noeud n) => n.LireTexte().TrimStart('^');
+        static double Arrondi(Noeud n) => Math.Round(n.LireDecimal(), 3);
+        var g = new JsonArray([.. d["DescriptorGroups"].Enfants.Select(x => (JsonNode)Texte(x))]); if (g.Count == 0) return null;
         JsonObject t = [], c = [], o = [];
-        foreach (var x in d.GetProperty(Motifs).EnumerateArray()) t[T(x.GetProperty(MotifDe))] = T(x.GetProperty(MotifNom));
-        foreach (var x in d.GetProperty(Couleurs).EnumerateArray()) { var p = x.GetProperty(Palette); var v = x.GetProperty(Couleur); c[p.GetProperty(Palette).GetString() + " " + p.GetProperty(Variante).GetString()] = new JsonArray(N(v[0]), N(v[1]), N(v[2])); }
-        foreach (var x in d.GetProperty(Formes).EnumerateArray()) o[T(x.GetProperty(Os))] = N(x.GetProperty(Taille));
-        return new() { ["g"] = g, ["t"] = t, ["c"] = c, ["o"] = o, ["s"] = d.TryGetProperty(Taille, out var s) ? N(s) : 1 };
+        foreach (var x in d["TextureOptions"].Enfants) t[Texte(x["TextureOptionGroupName"])] = Texte(x["TextureOptionName"]);
+        foreach (var x in d["Colours"].Enfants) c[x.Trouver("Palette/Palette").LireTexte() + " " + x.Trouver("Palette/ColourAlt").LireTexte()] = new JsonArray([.. x["Colour"].Enfants.Take(3).Select(v => (JsonNode)Arrondi(v))]);
+        foreach (var x in d["BoneScales"].Enfants) o[Texte(x["BoneName"])] = Arrondi(x["Scale"]);
+        return new() { ["g"] = g, ["t"] = t, ["c"] = c, ["o"] = o, ["s"] = d.Champ("Scale") is { } s ? Arrondi(s) : 1 };
     }
 
     /// <summary>Une apparence reçue d'ailleurs, réduite à ce que l'on connaît. Rien si elle est mal formée.</summary>

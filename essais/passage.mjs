@@ -26,7 +26,8 @@ const outil=async r=>(await api('etat')).outils.find(o=>o.role===r),mod=async()=
 // Avec la 1.0.1 publiée
 let s=await demarrer();ok('version d’avant',(await api('ici')).actuelle==='1.0.1');await api('mod',{id:'blocs-logiques'});ok('Blocs Logiques posé par la 1.0.1',fs.readdirSync(M).join()==='Blocs Logiques');await arreter(s);
 // Remplacée à la main
-for(const f of['Asterhall.exe','LISEZMOI.md','LICENCES-TIERS.md','LICENSE'])fs.copyFileSync(path.join(neuve,f),path.join(A,f));
+// Windows garde le programme verrouillé un instant après son arrêt.
+for(const f of['Asterhall.exe','LISEZMOI.md','LICENCES-TIERS.md','LICENSE'])ok(f+' copié',await attendre(()=>{fs.copyFileSync(path.join(neuve,f),path.join(A,f));return true},20));
 s=await demarrer();ok('version remplacée à la main',(await api('ici')).actuelle!=='1.0.1');
 const m=await mod();ok('ancien nom reconnu',m.etat==='ancien'&&m.renomme,JSON.stringify(m));await api('mod',{id:'blocs-logiques',action:'remplacer'});ok('Asterhall Circuits a pris la place',fs.readdirSync(M).join()==='Asterhall Circuits'&&(await mod()).etat==='ici',fs.readdirSync(M));
 const vs=(await api('versions',{neuf:true})).versions;

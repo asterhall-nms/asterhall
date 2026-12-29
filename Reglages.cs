@@ -20,6 +20,7 @@ static class Reglages
         ["ambiance"] = ["aster", "proue", "cadran", "boussole", "braise"],
         ["texture"] = ["facettes", "ciel", "grain", "aucune"],
         ["mouvement"] = ["complet", "doux", "aucun"],
+        ["menu"] = ["ouvert", "reduit"],
         ["mods"] = ["oui", "non"],
         ["langue"] = ["auto", "fr", "en", "es", "pt", "de"],
         ["premier"] = ["save-editor", "mod-settings", "companion"],

@@ -10,7 +10,7 @@ Il lit ta dernière sauvegarde pour dessiner ton avatar, et n'y écrit jamais.
 
 Pour le retirer : supprime `Asterhall.exe`. Les outils qu'il a installés sont dans `%LOCALAPPDATA%\Programs\Asterhall`.
 
-Asterhall est un logiciel libre, sous licence AGPL v3 : voir `LICENSE`. No Man's Sky, ses images et ses modèles 3D appartiennent à Hello Games, qui n'est pas lié à ce projet. Icônes : Tabler Icons (licence MIT). Affichage 3D : three.js (licence MIT). Polices : Red Hat Display et Red Hat Text (licence OFL).
+Asterhall est un logiciel libre, sous licence AGPL v3 : voir `LICENSE`. Le mod No Man's Bill vient de Startuner et garde sa licence (PolyForm Strict 1.0.0). No Man's Sky, ses images et ses modèles 3D appartiennent à Hello Games, qui n'est pas lié à ce projet. Icônes : Tabler Icons (licence MIT). Affichage 3D : three.js (licence MIT). Polices : Red Hat Display et Red Hat Text (licence OFL).
 
 Fabriquer l'application : `dotnet publish -c Release -r win-x64`.
 

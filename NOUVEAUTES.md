@@ -1,5 +1,13 @@
 # Nouveautés
 
+## 1.0.1
+
+- No Man's Bill joins the "Our mods" page: install it in one click, like the others. If Startuner already added it, Asterhall leaves it alone.
+
+En français :
+
+- No Man's Bill rejoint la page « Nos mods » : il s'installe en un clic, comme les autres. Si Startuner l'a déjà posé, Asterhall n'y touche pas.
+
 ## 1.0.0
 
 First version, in English, French, Spanish, Portuguese and German.

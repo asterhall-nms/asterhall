@@ -9,4 +9,5 @@ const outil=r=>SUITE.find(o=>o.role===r);
 const MODS={
  'blocs-logiques':{nom:()=>$t`Blocs Logiques`,resume:()=>$t`Des portes logiques et des capteurs compacts, avec les pièces électriques du menu de construction.`,note:()=>$t`Garde-le tant que tes bases utilisent ses blocs : sans lui, ils peuvent disparaître. Après l’installation, lance le jeu une fois, puis choisis « Charger en premier » pour ce mod dans Startuner.`,icone:'puzzle',guide:'wiki/blocs-logiques',essai:true},
  'chantiers-express':{nom:()=>$t`Chantiers Express`,resume:()=>$t`Les bâtiments des colonies se construisent et s’améliorent plus vite. Les coûts restent ceux du jeu.`,note:()=>'',icone:'building-community',guide:'wiki/chantiers-express',essai:true},
+ 'no-mans-bill':{nom:()=>'No Man’s Bill',resume:()=>$t`Choisis ce que chaque objet de ta base coûte en électricité. Au départ, la note est divisée par deux.`,note:()=>'',icone:'bolt',guide:'wiki/no-mans-bill'},
 };

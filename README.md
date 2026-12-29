@@ -52,4 +52,4 @@ Making a tool for No Man's Sky? It can show the same nickname and avatar: see [t
 
 ## License
 
-Asterhall is free software under the [AGPL v3](LICENSE). No Man's Sky, its images and its 3D models belong to Hello Games, which is not affiliated with this project.
+Asterhall is free software under the [AGPL v3](LICENSE). The No Man's Bill mod it carries comes from Startuner and keeps [Startuner's license](https://github.com/clement669/nms-mod-config-menu/blob/main/LICENSE.md). No Man's Sky, its images and its 3D models belong to Hello Games, which is not affiliated with this project.

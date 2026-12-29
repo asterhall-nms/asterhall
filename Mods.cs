@@ -10,7 +10,7 @@ namespace Asterhall;
 static class Mods
 {
     static string Journal => Path.Combine(Reglages.Dossier, "mods.json"); // ce qu'Asterhall a posé, et rien d'autre
-    public static readonly string[] Ids = ["blocs-logiques", "chantiers-express"];
+    public static readonly string[] Ids = ["blocs-logiques", "chantiers-express", "no-mans-bill"];
     static readonly object verrou = new();
 
     static ZipArchive Archive(string id) => new(typeof(Mods).Assembly.GetManifestResourceStream("mods/" + id + ".zip") ?? throw new Refus("Mod inconnu."));
@@ -35,6 +35,7 @@ static class Mods
     static bool Ailleurs(string racine, string id)
     {
         if (!Directory.Exists(racine)) return false;
+        if (id == "no-mans-bill" && Directory.Exists(Path.Combine(racine, "Demi-Consommation"))) return true; // son premier nom, remplacé par Startuner
         string nom; using (var z = Archive(id)) nom = Nom(new StreamReader(Fichiers(z).First(x => x.Name == "nmsMCM_infos.txt").Open()));
         foreach (var d in Directory.GetDirectories(racine))
         {

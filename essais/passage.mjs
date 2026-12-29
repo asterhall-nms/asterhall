@@ -7,7 +7,8 @@ let ko=0;const ok=(n,v,d='')=>{if(!v)ko++;console.log((v?'ok ':'KO ')+n+(v?'':' 
 const attendre=async(f,n=60)=>{for(let i=0;i<n;i++){try{const v=await f();if(v)return v}catch{}await pause(500)}return null};
 const publiees=d=>JSON.parse(execFileSync('gh',['api',`repos/asterhall-nms/${d}/releases?per_page=10`],{encoding:'utf8'})).filter(r=>!r.draft&&!r.prerelease&&r.assets.length).map(r=>({v:r.tag_name.replace(/^v/,''),nom:r.assets[0].name,url:r.assets[0].browser_download_url}));
 const prendre=async x=>Buffer.from(await (await fetch(x.url)).arrayBuffer()),ouvrir=(b,nom,ou)=>{fs.mkdirSync(ou,{recursive:true});if(nom.endsWith('.exe'))return fs.writeFileSync(path.join(ou,nom),b);const z=path.join(T,'z.zip');fs.writeFileSync(z,b);execFileSync('C:\\Windows\\System32\\tar.exe',['-xf',z,'-C',ou])};
-fs.rmSync(D,{recursive:true,force:true});fs.rmSync(L,{recursive:true,force:true});fs.mkdirSync(M,{recursive:true});fs.mkdirSync(L,{recursive:true});
+for(const x of[D,L])fs.rmSync(x,{recursive:true,force:true,maxRetries:12,retryDelay:300}); // la fenêtre de l'essai d'avant finit de se fermer
+fs.mkdirSync(M,{recursive:true});fs.mkdirSync(L,{recursive:true});
 
 // Ce que le joueur a déjà
 const outils=[['save-editor','starwright','starwright'],['mod-settings','startuner','startuner'],['companion','stardex','stardex']],sert={};

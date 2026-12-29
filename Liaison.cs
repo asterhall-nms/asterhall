@@ -5,7 +5,7 @@ using System.Text;
 namespace Asterhall;
 
 /// <summary>Un outil de la suite. Le rôle nomme son petit fichier dans le dossier commun : il ne change jamais.</summary>
-sealed record Outil(string Role, string Nom, string Depot, string Fichiers);
+sealed record Outil(string Role, string Nom, string[] Depots, string Fichiers);
 
 /// <summary>
 /// La liaison avec les autres Stargiciels. Au démarrage, chacun note où il se trouve dans un petit fichier d'un dossier commun ;
@@ -14,12 +14,13 @@ sealed record Outil(string Role, string Nom, string Depot, string Fichiers);
 static class Liaison
 {
     const string Moi = "launcher.txt";
+    // « Depots » : le nom du dépôt sur GitHub, puis celui d'avant.
     // « Fichiers » : les seuls que l'archive publiée a le droit de poser. Tout le reste est ignoré.
     public static readonly Outil[] Outils =
     [
-        new("save-editor", "Starwright", "clement669/nms-save-editor", @"^((?:Starwright|EditeurSauvegardeNMS)\.exe|LISEZMOI\.md|LICENCES-TIERS\.md|LICENSE|donnees/[a-z-]+\.zip)$"),
-        new("mod-settings", "Startuner", "clement669/nms-mod-config-menu", @"^Startuner\.exe$"),
-        new("companion", "Stardex", "clement669/stardex", @"^(Stardex\.exe|LISEZMOI\.md|LICENCES-TIERS\.md|LICENSE)$"),
+        new("save-editor", "Starwright", ["starwright", "nms-save-editor"], @"^((?:Starwright|EditeurSauvegardeNMS)\.exe|LISEZMOI\.md|LICENCES-TIERS\.md|LICENSE|donnees/[a-z-]+\.zip)$"),
+        new("mod-settings", "Startuner", ["startuner", "nms-mod-config-menu"], @"^Startuner\.exe$"),
+        new("companion", "Stardex", ["stardex"], @"^(Stardex\.exe|LISEZMOI\.md|LICENCES-TIERS\.md|LICENSE)$"),
     ];
     static readonly Dictionary<string, DateTime> lances = [];
     public static Outil Outil(string role) => Outils.FirstOrDefault(o => o.Role == role) ?? throw new Refus("Outil inconnu.");

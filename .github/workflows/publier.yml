@@ -32,6 +32,8 @@ jobs:
         run: |
           foreach ($d in 'pub','suivante') { Push-Location $d; tar -a -c -f "../$d.zip" Asterhall.exe LISEZMOI.md LICENCES-TIERS.md LICENSE; Pop-Location }
       - run: node essais/windows.mjs pub suivante.zip captures
+      - if: github.event_name == 'pull_request'
+        run: node essais/passage.mjs pub
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: captures, path: captures, retention-days: 7 }

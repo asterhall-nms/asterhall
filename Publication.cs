@@ -24,37 +24,38 @@ static partial class Publication
     static readonly Dictionary<string, (DateTime Quand, Derniere? V)> vues = [];
 
     /// <summary>La dernière version publiée, ou rien si l'outil n'en a pas encore.</summary>
-    public static async Task<Derniere?> Chercher(string depot, bool neuf)
+    public static async Task<Derniere?> Chercher(string[] depots, bool neuf)
     {
-        lock (vues) if (!neuf && vues.TryGetValue(depot, out var g) && DateTime.UtcNow - g.Quand < TimeSpan.FromMinutes(10)) return g.V;
+        string cle = depots[0]; lock (vues) if (!neuf && vues.TryGetValue(cle, out var g) && DateTime.UtcNow - g.Quand < TimeSpan.FromMinutes(10)) return g.V;
         using var fin = new CancellationTokenSource(TimeSpan.FromSeconds(12)); Derniere? v = null;
         try
         {
-            using var q = new HttpRequestMessage(HttpMethod.Get, $"{Essai ?? "https://api.github.com"}/repos/{depot}/releases/latest"); q.Headers.Accept.ParseAdd("application/vnd.github+json");
-            using var r = await client.SendAsync(q, fin.Token);
-            if (r.StatusCode is System.Net.HttpStatusCode.Forbidden or System.Net.HttpStatusCode.TooManyRequests) throw new Refus("GitHub demande d'attendre un peu avant de chercher à nouveau.");
-            if (r.StatusCode != System.Net.HttpStatusCode.NotFound)
+            foreach (var depot in depots)
             {
+                using var q = new HttpRequestMessage(HttpMethod.Get, $"{Essai ?? "https://api.github.com"}/repos/{Comptes[0]}/{depot}/releases/latest"); q.Headers.Accept.ParseAdd("application/vnd.github+json");
+                using var r = await client.SendAsync(q, fin.Token);
+                if (r.StatusCode is System.Net.HttpStatusCode.Forbidden or System.Net.HttpStatusCode.TooManyRequests) throw new Refus("GitHub demande d'attendre un peu avant de chercher à nouveau.");
+                if (r.StatusCode == System.Net.HttpStatusCode.NotFound) continue; // l'autre nom du dépôt, s'il en a un
                 if (!r.IsSuccessStatusCode) throw new Refus("GitHub ne répond pas correctement pour l'instant (" + (int)r.StatusCode + "). Réessaie plus tard.");
-                using var j = JsonDocument.Parse(await r.Content.ReadAsStringAsync(fin.Token)); v = Choisir(j.RootElement, depot.Split('/')[1]);
+                using var j = JsonDocument.Parse(await r.Content.ReadAsStringAsync(fin.Token)); v = Choisir(j.RootElement, depots); break;
             }
         }
         catch (Exception e) when (e is HttpRequestException or OperationCanceledException or JsonException or KeyNotFoundException or InvalidOperationException) { throw new Refus("Impossible de joindre GitHub. Vérifie ta connexion, puis réessaie."); }
-        lock (vues) vues[depot] = (DateTime.UtcNow, v); return v;
+        lock (vues) vues[cle] = (DateTime.UtcNow, v); return v;
     }
-    // Les dépôts vont quitter le premier compte pour le second. GitHub redirige nos questions, mais annonce alors les fichiers à la nouvelle adresse.
-    static readonly string[] Comptes = ["clement669", "asterhall-nms"];
+    // Les dépôts ont quitté le second compte pour le premier. Une réponse redirigée peut encore citer l'ancienne adresse.
+    static readonly string[] Comptes = ["asterhall-nms", "clement669"];
     [GeneratedRegex(@"^v?\d{1,5}\.\d{1,5}\.\d{1,5}/[A-Za-z0-9_.-]+\.(zip|exe)\z")] private static partial Regex Fichier();
     /// <summary>Vrai pour un fichier publié dans ce dépôt, chez l'un de nos deux comptes. Toute autre adresse est refusée.</summary>
-    static bool Permise(string url, string depot) => Comptes.Select(c => $"{Essai ?? "https://github.com"}/{c}/{depot}/releases/download/").Any(d => url.StartsWith(d, StringComparison.Ordinal) && Fichier().IsMatch(url[d.Length..]));
-    static Derniere? Choisir(JsonElement o, string depot)
+    static bool Permise(string url, string[] depots) => Comptes.SelectMany(c => depots.Select(d => $"{Essai ?? "https://github.com"}/{c}/{d}/releases/download/")).Any(d => url.StartsWith(d, StringComparison.Ordinal) && Fichier().IsMatch(url[d.Length..]));
+    static Derniere? Choisir(JsonElement o, string[] depots)
     {
         if (Lire(o.GetProperty("tag_name").GetString() ?? "") is not { } v) return null;
         string T(string k) => o.TryGetProperty(k, out var x) && x.ValueKind == JsonValueKind.String ? x.GetString()! : "";
         foreach (var a in o.GetProperty("assets").EnumerateArray())
         {
             string url = a.GetProperty("browser_download_url").GetString() ?? "", s = a.TryGetProperty("digest", out var d) && d.ValueKind == JsonValueKind.String ? d.GetString()! : "";
-            if (Permise(url, depot)) return new(v.ToString(3), T("body"), T("published_at"), url, s, a.GetProperty("size").GetInt64());
+            if (Permise(url, depots)) return new(v.ToString(3), T("body"), T("published_at"), url, s, a.GetProperty("size").GetInt64());
         }
         return null;
     }
@@ -150,7 +151,7 @@ static class Installation
         try
         {
             string exe = Liaison.Trouver(role) ?? Path.Combine(Maison(o), o.Nom + ".exe"); bool la = File.Exists(exe); if (la) Fermer(o, exe);
-            var m = await Publication.Chercher(o.Depot, false) ?? throw new Refus(o.Nom + " n'a pas encore de version à télécharger.");
+            var m = await Publication.Chercher(o.Depots, false) ?? throw new Refus(o.Nom + " n'a pas encore de version à télécharger.");
             if (la && Liaison.VersionDe(exe) is { Length: > 0 } v && !Publication.PlusRecente(m.Version, v)) { Liaison.NoterOutil(role, exe); return; }
             await Publication.Installer(m, o.Fichiers, exe, avance, () => { if (la) Fermer(o, exe); });
             Liaison.NoterOutil(role, exe);

@@ -14,6 +14,8 @@ static class Mods
 {
     static string Journal => Path.Combine(Reglages.Dossier, "mods.json"); // ce qu'Asterhall a posé, et rien d'autre
     public static readonly string[] Ids = ["blocs-logiques", "chantiers-express", "no-mans-bill"];
+    // Un mod qui a changé de nom : le dossier que posaient les versions d'avant. Jamais les deux à la fois dans le jeu.
+    static readonly Dictionary<string, string> AncienNom = new() { ["blocs-logiques"] = "Blocs Logiques" };
     static readonly object verrou = new();
 
     static ZipArchive Archive(string id) => new(typeof(Mods).Assembly.GetManifestResourceStream("mods/" + id + ".zip") ?? throw new Refus("Mod inconnu."));
@@ -48,19 +50,31 @@ static class Mods
         foreach (var id in Ids)
         {
             string etat = "absent", d; using (var z = Archive(id)) d = Dossier(z);
-            if (racine != null && Directory.Exists(Path.Combine(racine, d))) { string c = Path.Combine(racine, d); var p = Pose(journal, id); etat = p.Dossier != c ? "ailleurs" : Neuve(id, c, p.Empreinte) ? "ancien" : "ici"; }
+            bool renomme = false, deux = false;
+            if (racine != null && Notre(racine, d, id, journal) is { } c)
+            {
+                renomme = Path.GetFileName(c) != d; deux = Ailleurs(racine, id, c);
+                etat = !deux && Neuve(id, c, Pose(journal, id).Empreinte) ? "ancien" : "ici";
+            }
             else if (racine != null && Ailleurs(racine, id)) etat = "ailleurs";
-            r.Add(new JsonObject { ["id"] = id, ["etat"] = etat });
+            r.Add(new JsonObject { ["id"] = id, ["etat"] = etat, ["renomme"] = renomme, ["deux"] = deux });
         }
         return r;
     }
+    /// <summary>Le dossier du mod, sous son nom d'aujourd'hui ou celui d'avant, si c'est Asterhall qui l'a posé.</summary>
+    static string? Notre(string racine, string d, string id, JsonObject journal)
+    {
+        string? p = Pose(journal, id).Dossier; return p != null && Directory.Exists(p) && (p == Path.Combine(racine, d) || AncienNom.TryGetValue(id, out var a) && p == Path.Combine(racine, a)) ? p : null;
+    }
     // Vortex peut renommer le dossier : le nom écrit par l'auteur, à la première ligne « @mod », le reconnaît quand même.
-    static bool Ailleurs(string racine, string id)
+    static bool Ailleurs(string racine, string id, string? sauf = null)
     {
         if (!Directory.Exists(racine)) return false;
+        string actuel; using (var z = Archive(id)) actuel = Dossier(z);
+        foreach (var x in new[] { actuel, AncienNom.GetValueOrDefault(id) }) if (x != null && Path.Combine(racine, x) is var c && c != sauf && Directory.Exists(c)) return true;
         if (id == "no-mans-bill" && Directory.Exists(Path.Combine(racine, "Demi-Consommation"))) return true; // son premier nom, remplacé par Startuner
         string nom; using (var z = Archive(id)) nom = Nom(new StreamReader(Fichiers(z).First(x => x.Name == "nmsMCM_infos.txt").Open()));
-        foreach (var d in Directory.GetDirectories(racine))
+        foreach (var d in Directory.GetDirectories(racine).Where(x => x != sauf))
         {
             string f = Path.Combine(d, "nmsMCM_infos.txt");
             try { if (File.Exists(f) && Nom(new StreamReader(f)) == nom) return true; } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
@@ -81,7 +95,7 @@ static class Mods
         {
             if (!Ids.Contains(id)) throw new Refus("Mod inconnu.");
             string racine = Pret(); using var z = Archive(id); string cible = Path.Combine(racine, Dossier(z)), neuf = Path.Combine(racine, "." + Dossier(z) + ".asterhall");
-            if (Directory.Exists(cible) || Ailleurs(racine, id)) throw new Refus("Ce mod est déjà dans le jeu. Asterhall n'y touche pas.");
+            if (Ailleurs(racine, id)) throw new Refus("Ce mod est déjà dans le jeu. Asterhall n'y touche pas.");
             try
             {
                 Sortir(z, neuf);
@@ -104,17 +118,18 @@ static class Mods
         {
             if (!Ids.Contains(id)) throw new Refus("Mod inconnu.");
             string racine = Pret(); var j = Reglages.Json(Journal) ?? []; using var z = Archive(id); string d = Dossier(z), cible = Path.Combine(racine, d);
-            if (Pose(j, id).Dossier != cible || !Directory.Exists(cible)) throw new Refus("Ce mod n'a pas été installé par Asterhall. Mets-le à jour comme tu l'as installé.");
+            string avant = Notre(racine, d, id, j) ?? throw new Refus("Ce mod n'a pas été installé par Asterhall. Mets-le à jour comme tu l'as installé.");
+            if (Ailleurs(racine, id, avant)) throw new Refus("Ce mod est présent deux fois dans le jeu. Retire l'un des deux, puis réessaie.");
             // À côté de MODS, et non dedans : le jeu ne lira jamais deux versions, même si Windows s'arrête au mauvais moment.
-            string cote = Path.GetDirectoryName(racine)!, neuf = Path.Combine(cote, "." + d + ".asterhall"), vieux = Path.Combine(cote, "." + d + ".asterhall-avant"), copie = Path.Combine(Reglages.Dossier, "mods-avant", d);
+            string cote = Path.GetDirectoryName(racine)!, neuf = Path.Combine(cote, "." + d + ".asterhall"), vieux = Path.Combine(cote, "." + d + ".asterhall-avant"), copie = Path.Combine(Reglages.Dossier, "mods-avant", Path.GetFileName(avant));
             try
             {
                 Sortir(z, neuf);
                 if (Directory.Exists(copie)) Directory.Delete(copie, true);
-                foreach (var f in Directory.GetFiles(cible, "*", SearchOption.AllDirectories)) { string c = Path.Combine(copie, Path.GetRelativePath(cible, f)); Directory.CreateDirectory(Path.GetDirectoryName(c)!); File.Copy(f, c); }
+                foreach (var f in Directory.GetFiles(avant, "*", SearchOption.AllDirectories)) { string c = Path.Combine(copie, Path.GetRelativePath(avant, f)); Directory.CreateDirectory(Path.GetDirectoryName(c)!); File.Copy(f, c); }
                 if (Directory.Exists(vieux)) Directory.Delete(vieux, true);
-                Directory.Move(cible, vieux);
-                try { Directory.Move(neuf, cible); } catch { Directory.Move(vieux, cible); throw; }
+                Directory.Move(avant, vieux);
+                try { Directory.Move(neuf, cible); } catch { Directory.Move(vieux, avant); throw; }
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { try { if (Directory.Exists(neuf)) Directory.Delete(neuf, true); } catch (Exception x) when (x is IOException or UnauthorizedAccessException) { } throw new Refus("Windows n'a pas laissé remplacer le mod. L'ancienne version est toujours là. (" + e.Message + ")"); }
             Noter(j, id, cible, z);
@@ -127,11 +142,14 @@ static class Mods
         lock (verrou)
         {
             if (!Ids.Contains(id)) throw new Refus("Mod inconnu.");
-            string racine = Pret(); var j = Reglages.Json(Journal) ?? []; using var z = Archive(id); string cible = Path.Combine(racine, Dossier(z));
+            string racine = Pret(); var j = Reglages.Json(Journal) ?? []; using var z = Archive(id); string d0 = Dossier(z), cible = Notre(racine, d0, id, j) ?? Path.Combine(racine, d0);
             var pose = Pose(j, id); if (pose.Dossier != cible) throw new Refus("Ce mod n'a pas été installé par Asterhall. Retire-le comme tu l'as installé.");
             try
             {
-                foreach (var n in pose.Fichiers ?? [.. Fichiers(z).Select(Relatif)]) if (Path.GetFullPath(Path.Combine(cible, n)) is var f && f.StartsWith(Path.GetFullPath(cible) + Path.DirectorySeparatorChar) && File.Exists(f)) File.Delete(f);
+                // La 1.0.0 ne notait pas les fichiers. Ceux de MODELS/CUSTOM/CG_LOGIQUE sont tous à ce mod, même ceux qu'il n'a plus.
+                string modeles = Path.Combine(cible, "MODELS", "CUSTOM", "CG_LOGIQUE");
+                var liste = pose.Fichiers ?? [.. Fichiers(z).Select(Relatif), .. id == "blocs-logiques" && Directory.Exists(modeles) ? Directory.GetFiles(modeles, "*", SearchOption.AllDirectories).Select(x => Path.GetRelativePath(cible, x)) : []];
+                foreach (var n in liste) if (Path.GetFullPath(Path.Combine(cible, n)) is var f && f.StartsWith(Path.GetFullPath(cible) + Path.DirectorySeparatorChar) && File.Exists(f)) File.Delete(f);
                 // Les dossiers vides, du plus profond au plus proche. Un fichier ajouté par le joueur ou par Startuner reste.
                 if (Directory.Exists(cible)) foreach (var d in Directory.GetDirectories(cible, "*", SearchOption.AllDirectories).OrderByDescending(x => x.Length).Append(cible)) if (!Directory.EnumerateFileSystemEntries(d).Any()) Directory.Delete(d);
             }

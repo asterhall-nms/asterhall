@@ -10,11 +10,11 @@ Installe, ouvre et mets à jour tous nos outils depuis une seule fenêtre.
 
 ![L'accueil d'Asterhall](docs/accueil.webp)
 
-**[Télécharger la dernière version](https://github.com/clement669/asterhall/releases/latest)** (Windows, gratuit, sans installation)
+**[Télécharger la dernière version](https://github.com/asterhall-nms/asterhall/releases/latest)** (Windows, gratuit, sans installation)
 
 ## Ce qu'il fait
 
-- **Il réunit les trois outils.** [Starwright](https://github.com/clement669/nms-save-editor) modifie ta partie, [Startuner](https://github.com/clement669/nms-mod-config-menu) règle tes mods, [Stardex](https://github.com/clement669/stardex) explique le jeu. Installe seulement ceux qui te servent.
+- **Il réunit les trois outils.** [Starwright](https://github.com/asterhall-nms/starwright) modifie ta partie, [Startuner](https://github.com/asterhall-nms/startuner) règle tes mods, [Stardex](https://github.com/asterhall-nms/stardex) explique le jeu. Installe seulement ceux qui te servent.
 - **Il les tient à jour.** Le bouton *Actualiser* relit ce qui est installé et cherche les nouvelles versions. Chaque téléchargement est contrôlé avant d'être mis en place, et rien ne change en cas de problème.
 - **Il te ressemble.** Ton avatar a la tête de ton personnage en jeu et le suit quand tu changes de tenue, ou choisis l'une des 24 autres. Ton pseudo est celui de Steam, celui que tu écris, ou un nom inventé.
 - **Il pose nos petits mods** dans le jeu en un clic. Un mod installé à la main ou avec Vortex n'est jamais touché.
@@ -37,10 +37,10 @@ Les versions publiées après la 1.0.0 portent une **attestation GitHub**. C'est
 C'est facultatif. Pour vérifier, installe [GitHub CLI](https://cli.github.com), un outil gratuit de GitHub, et connecte-toi avec `gh auth login`. Puis ouvre un terminal dans le dossier du téléchargement et tape :
 
 ```
-gh attestation verify Asterhall.zip --repo clement669/asterhall
+gh attestation verify Asterhall.zip --repo asterhall-nms/asterhall
 ```
 
-Si le fichier est bien celui d'origine, la commande affiche `Verification succeeded!`. La même commande marche avec `Asterhall.exe`, le programme contenu dans l'archive. Toutes les attestations sont aussi [listées sur GitHub](https://github.com/clement669/asterhall/attestations).
+Si le fichier est bien celui d'origine, la commande affiche `Verification succeeded!`. La même commande marche avec `Asterhall.exe`, le programme contenu dans l'archive. Toutes les attestations sont aussi [listées sur GitHub](https://github.com/asterhall-nms/asterhall/attestations).
 
 ## Bon à savoir
 

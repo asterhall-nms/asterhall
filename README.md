@@ -30,6 +30,28 @@ Asterhall reads your last save to draw your avatar, and never writes to it. Your
 2. Open `Asterhall.exe`. If Windows shows a warning, choose "More info", then "Run anyway": the program is not signed.
 3. Already have one of our tools? Open it once, then click *Refresh*.
 
+Your antivirus blocks the file? [Here is why, and what to do](#if-your-antivirus-reacts).
+
+## If your antivirus reacts
+
+Microsoft Defender may block Asterhall, sometimes right at the download. Here is why, and what to do.
+
+**Why?** Microsoft doesn't give the exact reason. The most likely one: our tools are recent, not downloaded much yet, and not signed, because a signing certificate costs money every year. An antivirus is more wary of what it doesn't know well, and it can be wrong. To it, every new version is an unknown file.
+
+**What has happened so far**
+
+- **Startuner 1.16.0** was blocked under the name `Trojan:Win32/Bearfoos.A!ml`. Microsoft examined the file, answered that it is not malware, and removed the detection.
+- **Asterhall 1.0.2** was blocked under the name `Trojan:Script/Wacatac.B!ml`. I found nothing abnormal in the file, and I sent it to Microsoft on December 29, 2026. Its answer isn't known yet: this page will be updated.
+
+Each answer from Microsoft covers only the file it examined, not other versions or other tools.
+
+**If it happens to you**
+
+1. Keep your antivirus on, and don't open the blocked file.
+2. Make sure it came from [the official download page](https://github.com/asterhall-nms/asterhall/releases/latest).
+3. If you still have the file, you can [check your download](#check-your-download). This proves where it comes from, not that it is harmless.
+4. [Tell me what you saw](https://github.com/asterhall-nms/asterhall/issues), with the exact name of the alert and the version. If in doubt, wait for the answer before opening the file.
+
 ## Check your download
 
 Versions published after 1.0.0 carry a **GitHub attestation**. It is a proof of origin: it shows that GitHub built the file from the code on this page, and that nobody has changed it since. It doesn't say the program is free of flaws or danger: to judge that, the code is here for anyone to read.

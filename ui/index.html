@@ -1,18 +1,17 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Asterhall</title>
-<link rel="icon" href="icone.ico"><link rel="stylesheet" href="style.css"></head><body>
-<header id="top"><b class="marque"></b>
- <nav id="nav"><i class="trait"></i></nav><span class="vide"></span>
+<link rel="icon" href="icone.ico"><link rel="stylesheet" href="bandeau.css"><link rel="stylesheet" href="style.css"></head><body>
+<header id="top"><b class="marque"></b><span class="vide"></span>
  <button class="tt" id="bmaj" popovertarget="maj"></button><button class="tt" id="bact" data-a="actualiser"></button><a class="tt" id="moi" href="#profil"></a>
  <button class="win" data-w="reduire" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8"/></svg></button><button class="win" data-w="agrandir" id="wmax" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2h8v8H2z"/></svg></button><button class="win" data-w="fermer" id="wclose" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
 </header>
-<main id="page" tabindex="-1">
+<div id="cadre"><div class="bandeau"><nav id="nav"></nav></div><div id="vue"><main id="page" tabindex="-1">
  <section id="p_accueil" hidden><div id="hero"><i class="lumiere"></i><div id="prisme" aria-hidden="true"></div><div id="annonce"></div></div><div class="dans"><div id="a_outils"></div><div id="a_mods"></div></div></section>
  <section id="p_mods" class="dans" hidden></section>
  <section id="p_profil" class="dans" hidden><div class="profil"><div class="scene vif"><div id="buste" aria-hidden="true"></div><div id="plaque"></div></div><div id="choix"></div></div></section>
  <section id="p_reglages" class="dans" hidden></section>
-</main>
+</main></div></div>
 <section id="maj" popover></section><div id="menu" popover role="menu"></div><dialog id="boite"></dialog>
 <div id="bulle" role="status"></div>
-<script src="three.min.js"></script><script src="langue.js"></script><script src="suite.js"></script><script src="icones.js"></script><script src="noms.js"></script><script src="personnage.js"></script><script src="portrait.js"></script><script src="prisme.js"></script><script src="effets.js"></script><script src="profil.js"></script><script src="app.js"></script>
+<script src="three.min.js"></script><script src="langue.js"></script><script src="suite.js"></script><script src="icones.js"></script><script src="noms.js"></script><script src="personnage.js"></script><script src="portrait.js"></script><script src="prisme.js"></script><script src="effets.js"></script><script src="profil.js"></script><script src="verre.js"></script><script src="bandeau.js"></script><script src="app.js"></script>
 </body></html>

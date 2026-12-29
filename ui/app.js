@@ -45,15 +45,15 @@ function dMods(){poser($('p_mods'),`<h1>${$t`Nos mods`}</h1><p class="sous">${$t
 const AMBIANCES=[['aster',()=>$t`Aster`,'#454d94','#1c2038'],['proue',()=>$t`Starwright`,'#1b7a72','#123b40'],['cadran',()=>$t`Startuner`,'#2f63a4','#173152'],['boussole',()=>$t`Stardex`,'#7c4a8c','#3d2149'],['braise',()=>$t`Braise`,'#a0482a','#4b2417']];
 function dReglages(){const r=etat.reglages,seg=(n,l,nom)=>`<div class="seg" role="group" aria-label="${nom}">${l.map(([k,t])=>`<button data-regle="${n}" data-valeur="${k}" aria-pressed="${r[n]===k}">${t}</button>`).join('')}</div>`,past=(n,l,nom)=>`<div class="pastilles" role="group" aria-label="${nom}">${l.map(([k,t,i])=>`<button class="pastille" data-regle="${n}" data-valeur="${k}" aria-pressed="${r[n]===k}">${i}${t}</button>`).join('')}</div>`,n=nouvelle('launcher');
  poser($('p_reglages'),`<h1>${$t`Réglages`}</h1><p class="sous">${$t`Chaque choix s’applique tout de suite.`}</p><div class="regl">
- <section class="vif"><h2>${$t`Apparence`}</h2><div class="reg"><div><b>${$t`Thème`}</b></div>${seg('theme',[['auto',$t`Comme Windows`],['clair',$t`Clair`],['sombre',$t`Sombre`]],$t`Thème`)}</div>
+ <section class="vif" data-partie="apparence"><h2>${$t`Apparence`}</h2><div class="reg"><div><b>${$t`Thème`}</b></div>${seg('theme',[['auto',$t`Comme Windows`],['clair',$t`Clair`],['sombre',$t`Sombre`]],$t`Thème`)}</div>
  <div class="reg"><div><b>${$t`Couleurs`}</b><span class="hint">${$t`Celles d’Asterhall, d’un outil de la suite, ou plus chaudes`}</span></div>${past('ambiance',AMBIANCES.map(([k,t,a,b])=>[k,t(),`<i class="am" style="--a:${b};--b:${a}"></i>`]),$t`Couleurs`)}</div>
  <div class="reg"><div><b>${$t`Texture`}</b><span class="hint">${$t`La matière du fond, que la souris révèle sur les cartes`}</span></div>${past('texture',[['facettes',$t`Facettes`],['ciel',$t`Ciel étoilé`],['grain',$t`Grain`],['aucune',$t`Aucune`]].map(([k,t])=>[k,t,`<i class="tx ${k==='aucune'?'vide2':''}" style="--x:var(--${k})"></i>`]),$t`Texture`)}</div>
  <div class="reg"><div><b>${$t`Mouvement`}</b><span class="hint">${$t`« Doux » garde l’essentiel. « Aucun » fige tout.`}</span></div>${seg('mouvement',[['complet',$t`Complet`],['doux',$t`Doux`],['aucun',$t`Aucun`]],$t`Mouvement`)}</div>
  <div class="reg"><label for="rlg"><b>${$t`Langue`}</b></label><select id="rlg" data-choix="langue"><option value="auto">${$t`Comme Windows`}</option>${Object.entries(LANGUES).map(([k,t])=>`<option value="${k}" ${r.langue===k?'selected':''}>${t}</option>`).join('')}</select></div></section>
- <section class="vif"><h2>${$t`Accueil`}</h2><div class="reg"><label for="rmods"><b>${$t`Montrer nos mods`}</b><span class="hint">${$t`La page « Nos mods » reste dans le menu`}</span></label><input type="checkbox" class="sw" id="rmods" ${r.mods==='oui'?'checked':''}></div>
+ <section class="vif" data-partie="accueil"><h2>${$t`Accueil`}</h2><div class="reg"><label for="rmods"><b>${$t`Montrer nos mods`}</b><span class="hint">${$t`La page « Nos mods » reste dans le menu`}</span></label><input type="checkbox" class="sw" id="rmods" ${r.mods==='oui'?'checked':''}></div>
  <div class="reg"><label for="rpr"><b>${$t`Premier outil`}</b><span class="hint">${$t`Celui qui s’affiche en tête`}</span></label><select id="rpr" data-choix="premier">${SUITE.map(o=>`<option value="${o.role}" ${r.premier===o.role?'selected':''}>${o.nom}</option>`).join('')}</select></div></section>
- <section class="vif"><h2>${$t`Le jeu`}</h2><div class="reg"><div><b>${etat.jeu.dossier?$t`Dossier trouvé`:$t`Dossier introuvable`}</b><span class="hint chemin">${etat.jeu.dossier?esc(etat.jeu.dossier):$t`Asterhall cherche la version Steam du jeu.`}</span></div>${etat.jeu.dossier?`<button class="btn" data-dossier="jeu">${ic('folder')}${$t`Ouvrir le dossier`}</button>`:''}</div></section>
- <section class="vif"><h2>${$t`À propos`}</h2><div class="reg"><div><b>${$t`Version ${esc(etat.version)}`}</b><span class="hint">${n?$t`La ${n.version} est prête.`:versions?.launcher?$t`C’est la dernière.`:''}</span></div>${cours.launcher?charge('launcher'):n?`<button class="btn go" data-inst="launcher">${ic('refresh')}${$t`Installer et redémarrer`}</button>`:''}</div>
+ <section class="vif" data-partie="jeu"><h2>${$t`Le jeu`}</h2><div class="reg"><div><b>${etat.jeu.dossier?$t`Dossier trouvé`:$t`Dossier introuvable`}</b><span class="hint chemin">${etat.jeu.dossier?esc(etat.jeu.dossier):$t`Asterhall cherche la version Steam du jeu.`}</span></div>${etat.jeu.dossier?`<button class="btn" data-dossier="jeu">${ic('folder')}${$t`Ouvrir le dossier`}</button>`:''}</div></section>
+ <section class="vif" data-partie="apropos"><h2>${$t`À propos`}</h2><div class="reg"><div><b>${$t`Version ${esc(etat.version)}`}</b><span class="hint">${n?$t`La ${n.version} est prête.`:versions?.launcher?$t`C’est la dernière.`:''}</span></div>${cours.launcher?charge('launcher'):n?`<button class="btn go" data-inst="launcher">${ic('refresh')}${$t`Installer et redémarrer`}</button>`:''}</div>
  <div class="reg"><p class="hint">${$t`Projet non officiel et gratuit, sous licence PolyForm Noncommercial. No Man’s Sky, ses images et ses modèles appartiennent à Hello Games, qui n’est pas lié à ce projet. Icônes : Tabler. Affichage 3D : three.js.`}</p></div></section></div>`);if(r.langue==='auto')$('rlg').value='auto'}
 
 /* ---- En-tête et mises à jour ---- */
@@ -70,7 +70,7 @@ async function actualiser(voulu){if(enTrain)return;enTrain=true;const debut=Date
  Prisme.travailler(false,face);const c=document.querySelector('.cartes');c?.classList.add('balayage');setTimeout(()=>c?.classList.remove('balayage'),1300);
  const m=aJour().length;dBouton(bon?'fait':'',bon?m?m>1?$t`${m} trouvées`:$t`1 trouvée`:$t`À jour`:'');setTimeout(()=>{if(!enTrain)dBouton()},2600);suivreAvatar().catch(rate)}
 const rate=e=>{console.warn(e);dire(esc(e.message||$t`Quelque chose s’est mal passé.`))};
-function tout(){dTop();dMoi();dAnnonce();dOutils();dMods();dReglages();dProfil()}
+function tout(){dNav();dTop();dMoi();dAnnonce();dOutils();dMods();dReglages();dProfil()}
 
 /* ---- Installer, mettre à jour, retirer ---- */
 function avancer(r,p){if(!cours[r])return;cours[r].p=p;document.querySelectorAll(`[data-avance="${r}"]`).forEach(b=>{b.style.setProperty('--p',p+'%');b.firstElementChild.textContent=texteAvance(p)})}
@@ -93,12 +93,20 @@ async function regler(nom,valeur){const a=etat.reglages[nom];if(a===valeur)retur
 /* ---- Navigation ---- */
 const PAGES=[['accueil',()=>$t`Accueil`,'home'],['mods',()=>$t`Nos mods`,'puzzle'],['reglages',()=>$t`Réglages`,'adjustments']],route=()=>['accueil','mods','profil','reglages'].find(p=>p===location.hash.slice(1))||'accueil';
 let face='save-editor',attenteF=0;const tourner=r=>{face=r;clearTimeout(attenteF);attenteF=setTimeout(()=>Prisme.vers(r),90)};
-function trait(){const a=document.querySelector('#nav [aria-current]'),t=document.querySelector('.trait');t.style.transform=a?`translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth})`:t.style.transform.replace(/scaleX\(.*\)/,'scaleX(0)')}
+/* Le menu de gauche : chaque section, puis ce qu'elle contient. Réduit, il n'en reste que les icônes. */
+let bandeau;const DIT={accueil:()=>$t`Tes outils, et le jeu à lancer.`,mods:()=>$t`De petits mods faits maison, à installer en un clic.`,reglages:()=>$t`Les couleurs, la langue et l’accueil d’Asterhall.`};
+const LIGNES={accueil:()=>SUITE.map(o=>['.outil[data-role='+o.role+']',o.nom,nouvelle(o.role)]),mods:()=>etat.mods.map(m=>['#p_mods [data-mod='+m.id+']',MODS[m.id].nom(),m.etat==='ancien']),reglages:()=>[['apparence',$t`Apparence`],['accueil',$t`Accueil`],['jeu',$t`Le jeu`],['apropos',$t`À propos`,nouvelle('launcher')]].map(([k,t,n])=>['[data-partie='+k+']',t,n])};
+function dNav(){const point=c=>`<i class="point ${c}"></i>`;
+ poser($('nav'),PAGES.map(([p,t,i])=>{const l=LIGNES[p]();return`<a class="sec" href="#${p}" data-sec="${p}">${ic(i)}<span class="b-texte">${t()}</span>${l.some(x=>x[2])?point('b-seul'):''}</a><div class="b-pli">${l.map(([v,n,neuf])=>`<a href="#${p}" data-page="${p}" data-vers="${v}"><span>${n}</span>${neuf?point(''):''}</a>`).join('')}</div>`}).join(''));marquer()}
+function marquer(){const p=route();for(const a of document.querySelectorAll('#nav .sec')){if(a.dataset.sec===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');if(bandeau?.mince)a.setAttribute('aria-expanded','false');else a.removeAttribute('aria-expanded')}}
+/* Une ligne du menu, ou du volet : va à la page, puis montre l'endroit. */
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-vers],#nav .sec');if(!a)return;const v=a.dataset.vers,p=a.dataset.page||a.dataset.sec;e.preventDefault();if(route()!==p){history.pushState(null,'','#'+p);aller()}else if(!v)$('page').scrollTo({top:0,behavior:calme()?'auto':'smooth'});$('page').focus({preventScroll:true});
+ const c=v&&document.querySelector(v);if(c){c.scrollIntoView({block:'center',behavior:calme()?'auto':'smooth'});c.classList.remove('montre');void c.offsetWidth;c.classList.add('montre');setTimeout(()=>c.classList.remove('montre'),1400)}});
 function aller(anime=true){const p=route();for(const s of document.querySelectorAll('#page>section')){const v=s.id==='p_'+p;if(v&&s.hidden&&anime){s.classList.add('entre');setTimeout(()=>s.classList.remove('entre'),500)}s.hidden=!v}
- document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('moi').toggleAttribute('aria-current',p==='profil');trait();$('page').scrollTop=0;Prisme.montrer(p==='accueil');document.title=p==='accueil'?'Asterhall':(p==='profil'?$t`Ton profil`:PAGES.find(x=>x[0]===p)[1]())+' · Asterhall';if(p==='profil'){dProfil();montrerBuste()}}
+ marquer();$('moi').toggleAttribute('aria-current',p==='profil');$('page').scrollTop=0;Prisme.montrer(p==='accueil');document.title=p==='accueil'?'Asterhall':(p==='profil'?$t`Ton profil`:PAGES.find(x=>x[0]===p)[1]())+' · Asterhall';if(p==='profil'){dProfil();montrerBuste()}}
 /* Ce qui ne dépend que de la langue. */
-function fixe(){document.querySelectorAll('#nav a').forEach(a=>a.remove());$('nav').insertAdjacentHTML('afterbegin',PAGES.map(([p,t,i])=>`<a href="#${p}">${ic(i)}${t()}</a>`).join(''));$('nav').setAttribute('aria-label',$t`Menu`);dBouton();for(const[b,t]of[['reduire',$t`Réduire`],['agrandir',$t`Agrandir`],['fermer',$t`Fermer`]]){const e=document.querySelector(`[data-w=${b}]`);e.title=t;e.setAttribute('aria-label',t)}aller(false)}
-addEventListener('hashchange',()=>{aller();$('page').focus({preventScroll:true})});addEventListener('resize',trait);
+function fixe(){dNav();bandeau?.nommer();$('nav').setAttribute('aria-label',$t`Menu`);dBouton();for(const[b,t]of[['reduire',$t`Réduire`],['agrandir',$t`Agrandir`],['fermer',$t`Fermer`]]){const e=document.querySelector(`[data-w=${b}]`);e.title=t;e.setAttribute('aria-label',t)}aller(false)}
+addEventListener('hashchange',()=>{aller();$('page').focus({preventScroll:true})});addEventListener('popstate',()=>aller());
 
 document.addEventListener('pointerover',e=>{const c=e.target.closest?.('.outil');if(c&&c.dataset.role!==face)tourner(c.dataset.role)});
 document.addEventListener('focusin',e=>{const c=e.target.closest?.('.outil');if(c&&c.dataset.role!==face)tourner(c.dataset.role)});
@@ -153,5 +161,8 @@ addEventListener('focus',relire);
  document.querySelector('.marque').innerHTML=logo('asterhall')+'<span>Asterhall</span>';for(const k in TEXTURES)document.documentElement.style.setProperty('--'+k,TEXTURES[k]);
  try{etat=await api('etat')}catch(e){dire(esc(e.message))}
  await chargerLangue(etat.reglages.langue==='auto'?'':etat.reglages.langue);face=etat.reglages.premier||face;Prisme.poser($('prisme'),$('hero'));Prisme.vers(face);appliquer();
- await Promise.all([lireAvatar(),chargerPortraits()]);fixe();tout();trait();document.fonts?.ready.then(trait);presence();document.body.dataset.pret=1;actualiser(false);
+ await Promise.all([lireAvatar(),chargerPortraits()]);fixe();tout();
+ bandeau=creerBandeau({boite:document.querySelector('.bandeau'),verre:poserVerre,textes:()=>({reduire:$t`Réduire le menu`,agrandir:$t`Agrandir le menu`}),fini:marquer,
+  decrire:b=>({titre:b.querySelector('.b-texte').textContent,texte:DIT[b.dataset.sec](),contenu:b.nextElementSibling.innerHTML}),
+  change:m=>{etat.reglages.menu=m?'reduit':'ouvert';api('reglages',{nom:'menu',valeur:etat.reglages.menu}).catch(rate)}});bandeau.regler(etat.reglages.menu==='reduit',false);presence();document.body.dataset.pret=1;actualiser(false);
 })();

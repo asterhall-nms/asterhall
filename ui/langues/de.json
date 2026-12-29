@@ -1,4 +1,9 @@
 {
+ "Tes outils, et le jeu à lancer.": "Deine Tools und der Spielstart.",
+ "De petits mods faits maison, à installer en un clic.": "Kleine selbst gemachte Mods, mit einem Klick installiert.",
+ "Les couleurs, la langue et l’accueil d’Asterhall.": "Farben, Sprache und Startseite von Asterhall.",
+ "Réduire le menu": "Menü einklappen",
+ "Agrandir le menu": "Menü ausklappen",
  "Une nouvelle version est prête. Tes réglages reviendront à ceux du mod, et une copie de l’ancienne version est gardée.": "Eine neue Version ist bereit. Deine Einstellungen gehen auf die der Mod zurück, eine Kopie der alten Version bleibt erhalten.",
  "{0} est à jour. Si tu avais changé ses réglages, Startuner te proposera de les remettre.": "{0} ist aktuell. Falls du Einstellungen geändert hattest, bietet Startuner an, sie wiederherzustellen.",
  "Ce mod n’a pas été installé par Asterhall. Mets-le à jour comme tu l’as installé.": "Diese Mod wurde nicht von Asterhall installiert. Aktualisiere sie so, wie du sie installiert hast.",

@@ -31,4 +31,4 @@ function etincelles(e,n=14){if(calme()||!e)return;const r=e.getBoundingClientRec
 /* Change l'écran d'un coup. rond : le nouvel aspect s'ouvre en cercle depuis la souris ; sinon, les cartes glissent à leur nouvelle place. */
 async function basculer(f,rond){if(!document.startViewTransition||calme()){await f();return}
  const d=document.documentElement;d.dataset.passage=rond?'rond':'place';d.style.setProperty('--ox',(px<0?innerWidth/2:px)+'px');d.style.setProperty('--oy',(py<0?0:py)+'px');
- const t=document.startViewTransition(f);try{await t.finished}catch{}finally{delete d.dataset.passage}}
+ const t=document.startViewTransition(f);t.ready.catch(()=>{});try{await t.finished}catch{}finally{delete d.dataset.passage}}

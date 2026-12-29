@@ -2,6 +2,7 @@
 
 ## 1.0.1
 
+- The menu moves to the left, and folds down to its icons with one click or Ctrl B. Hover an icon to see what its section holds.
 - No Man's Bill joins the "Our mods" page: install it in one click, like the others. If Startuner already added it, Asterhall leaves it alone.
 - Logic Blocks, version 3: an automatic door sensor, an infinite generator, and settings in Startuner for ranges and delays. Still being tested in game.
 - When Asterhall brings a new version of a mod it installed, one button replaces the old one. A copy of the old version is kept.
@@ -10,6 +11,7 @@
 
 En français :
 
+- Le menu passe à gauche et se réduit à ses icônes, d'un clic ou avec Ctrl B. Survole une icône pour voir ce que sa section contient.
 - No Man's Bill rejoint la page « Nos mods » : il s'installe en un clic, comme les autres. Si Startuner l'a déjà posé, Asterhall n'y touche pas.
 - Blocs Logiques, version 3 : un capteur pour porte automatique, un générateur infini, et des réglages dans Startuner pour les portées et les délais. Encore en essai dans le jeu.
 - Quand Asterhall apporte une nouvelle version d'un mod qu'il a installé, un bouton remplace l'ancienne. Une copie de l'ancienne est gardée.

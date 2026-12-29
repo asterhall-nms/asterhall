@@ -5,12 +5,12 @@ namespace Asterhall;
 /// <summary>Asterhall se met lui-même à jour, comme les autres outils de la suite.</summary>
 static class MiseAJour
 {
-    public const string Depot = "clement669/asterhall";
+    public static readonly string[] Depots = ["asterhall"];
     public static string Version { get; } = typeof(MiseAJour).Assembly.GetName().Version!.ToString(3);
 
     public static async Task Installer(Action<long, long> avance)
     {
-        var m = await Publication.Chercher(Depot, false);
+        var m = await Publication.Chercher(Depots, false);
         if (m == null || !Publication.PlusRecente(m.Version, Version)) throw new Refus("Tu as déjà la dernière version.");
         await Publication.Installer(m, @"^(Asterhall\.exe|LISEZMOI\.md|LICENCES-TIERS\.md|LICENSE)$", Environment.ProcessPath!, avance, ToutCharger);
     }

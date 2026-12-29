@@ -73,7 +73,7 @@ app.MapGet("/api/avatar", () => Profil.Avatar() is { } i ? Results.Bytes(i, "ima
 app.MapPost("/api/versions", async (HttpRequest r) =>
 {
     bool neuf = (await Lu(r))["neuf"]?.GetValue<bool>() == true; string erreur = ""; var l = new JsonObject();
-    var tous = Liaison.Outils.Select(o => (o.Role, o.Depot)).Append(("launcher", MiseAJour.Depot)).Select(async x => { try { return (x.Item1, V: await Publication.Chercher(x.Item2, neuf)); } catch (Refus e) { erreur = e.Message; return (x.Item1, V: null); } });
+    var tous = Liaison.Outils.Select(o => (o.Role, o.Depots)).Append(("launcher", MiseAJour.Depots)).Select(async x => { try { return (x.Item1, V: await Publication.Chercher(x.Item2, neuf)); } catch (Refus e) { erreur = e.Message; return (x.Item1, V: null); } });
     foreach (var (role, v) in await Task.WhenAll(tous)) if (v != null) l[role] = new JsonObject { ["version"] = v.Version, ["notes"] = v.Notes, ["date"] = v.Date, ["taille"] = v.Taille };
     return Json(new JsonObject { ["erreur"] = erreur, ["versions"] = l });
 });

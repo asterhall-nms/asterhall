@@ -1,6 +1,6 @@
 # Asterhall, le lanceur des Stargiciels
 
-**English:** double-click `Asterhall.exe`. Nothing else to install. More: https://github.com/clement669/asterhall
+**English:** double-click `Asterhall.exe`. Nothing else to install. More: https://github.com/asterhall-nms/asterhall
 
 Double-clique sur `Asterhall.exe` : il n'y a rien d'autre à installer.
 

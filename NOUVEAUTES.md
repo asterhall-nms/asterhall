@@ -1,5 +1,19 @@
 # Nouveautés
 
+## 1.0.2
+
+- Logic Blocks is now called Asterhall Circuits, with a better automatic door sensor and block names in your game's language. If Asterhall installed Logic Blocks, one button swaps it, and your blocks stay in place. Only the two trial blocks are gone: the creature sensor and the half exclusive OR.
+- Our tools have a new home on GitHub: github.com/asterhall-nms. Asterhall now looks for updates there.
+- With the menu folded, the panel next to an icon now opens every time you hover it.
+- No Man's Bill brings its own page for Stardex. If Asterhall installed it, one button updates it.
+
+En français :
+
+- Blocs Logiques s'appelle maintenant Asterhall Circuits, avec un meilleur capteur de porte automatique et des blocs nommés dans la langue de ton jeu. Si Asterhall avait installé Blocs Logiques, un bouton le remplace, et tes blocs restent en place. Seuls les deux blocs d'essai disparaissent : le capteur de créatures et le demi OU exclusif.
+- Nos outils ont une nouvelle adresse sur GitHub : github.com/asterhall-nms. Asterhall y cherche maintenant les mises à jour.
+- Menu réduit, le volet d'une icône s'ouvre maintenant à chaque survol.
+- No Man's Bill apporte sa propre fiche pour Stardex. Si Asterhall l'a installé, un bouton le met à jour.
+
 ## 1.0.1
 
 - The menu moves to the left, and folds down to its icons with one click or Ctrl B. Hover an icon to see what its section holds.
